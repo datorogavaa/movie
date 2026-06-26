@@ -1,0 +1,154 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Outfit', sans-serif; 
+}
+
+body {
+  background-color: #10141e; 
+  color: #fff;
+  min-height: 100vh;
+  padding: 24px;
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+main {
+  flex-1: 1;
+}
+
+.navbar {
+  background-color: #161d2f;
+  padding: 16px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo h2 {
+  color: #fc4747; 
+  font-size: 24px;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 24px;
+  color: #5a698f;
+  cursor: pointer;
+}
+
+.nav-links li:hover {
+  color: #fff;
+}
+
+.movie-list-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.movie-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.image-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10; 
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.movie-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.save-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background-color: rgba(16, 20, 30, 0.5);
+  border: none;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: white;
+  transition: background 0.3s;
+}
+
+.save-btn:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+.movie-info h3 {
+  font-size: 18px;
+  font-weight: 500;
+  margin-top: 4px;
+}
+
+.movie-meta {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+
+/* ტაბლეტის ვერსია */
+@media (min-width: 768px) {
+  .movie-list-container {
+    grid-template-columns: repeat(3, 1fr); /* ტაბლეტზე 3 სვეტი */
+    gap: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  body {
+    padding: 32px;
+  }
+
+  .app-container {
+    flex-direction: row; 
+    align-items: flex-start;
+    gap: 36px;
+  }
+
+  .navbar {
+    flex-direction: column; 
+    height: calc(100vh - 64px);
+    width: 96px;
+    padding: 32px 16px;
+    justify-content: flex-start;
+    gap: 48px;
+    position: sticky;
+    top: 32px;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .movie-list-container {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+  }
+}
